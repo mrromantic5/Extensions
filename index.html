@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>File Extension Academy — Master your digital files</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      background: radial-gradient(circle at 0% 30%, #141b33, #090c18);
+      min-height: 100vh;
+      color: #fff;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    #app {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .main-content {
+      flex: 1;
+      padding-bottom: 20px;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, var(--lesson-color-18), transparent);
+      border-bottom: 1.5px solid var(--lesson-color-30);
+      padding: 18px 24px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      transition: all 0.3s ease;
+    }
+
+    .header-container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .lesson-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .lesson-icon {
+      font-size: 30px;
+      background: var(--lesson-color-25);
+      border-radius: 16px;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--lesson-color-60);
+      box-shadow: 0 6px 12px var(--lesson-color-20);
+    }
+
+    .lesson-title-section {
+      flex: 1;
+    }
+
+    .lesson-badge {
+      font-size: 11px;
+      color: var(--lesson-color);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .lesson-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .progress-dots {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      font-weight: 700;
+      border: 2px solid;
+      background: transparent;
+      color: inherit;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .progress-dot.active {
+      box-shadow: 0 0 16px var(--lesson-color-40);
+    }
+
+    .content-container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 24px 20px 0;
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, var(--lesson-color-18), #0d1225);
+      border: 2px solid var(--lesson-color-40);
+      border-radius: 36px;
+      padding: 28px 22px;
+      margin-bottom: 28px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hero-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 30px -8px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-emoji {
+      font-size: 58px;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 8px 12px #00000030);
+    }
+
+    .hero-title {
+      font-size: 30px;
+      font-weight: 900;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      color: var(--lesson-color);
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: 0.3px;
+    }
+    .section-card {
+      position: relative;
+      border-radius: 24px;
+      background: #0e1322;
+      padding: 20px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-icon {
+      font-size: 24px;
+      background: var(--lesson-color-22);
+      padding: 8px;
+      border-radius: 14px;
+      border: 1px solid var(--lesson-color-40);
+    }
+
+    .section-title {
+      font-weight: 800;
+      color: var(--lesson-color);
+      font-size: 18px;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+    }
+
+    .section-content {
+      color: #e0e4f0;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .fun-fact {
+      background: linear-gradient(105deg, var(--lesson-color-18) 0%, var(--lesson-color-08) 100%);
+      border: 1px solid var(--lesson-color-40);
+      border-radius: 20px;
+      padding: 18px 20px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      margin-bottom: 24px;
+    }
+
+    .fun-fact p {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 500;
+      color: #f0f3fa;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .quiz-block {
+      background: #0b0f1c;
+      border: 1.5px solid var(--lesson-color-40);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 12px 28px -8px var(--lesson-color-20);
+      margin-bottom: 24px;
+    }
+
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .quiz-header span:first-child {
+      font-size: 26px;
+    }
+
+    .quiz-header span:last-child {
+      font-weight: 800;
+      color: var(--lesson-color);
+      font-size: 18px;
+    }
+
+    .quiz-question {
+      font-weight: 700;
+      margin-bottom: 20px;
+      font-size: 17px;
+      color: #fff;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 2px solid #2a3650;
+      background: #131a2c;
+      color: #dbe4f0;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      transition: all 0.15s;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .quiz-option span:first-child {
+      margin-right: 12px;
+      font-size: 20px;
+    }
+
+    .quiz-option.correct {
+      background: #10B98122;
+      border-color: #10B981;
+      color: #6ee7b7;
+    }
+
+    .quiz-option.incorrect {
+      background: #EF444422;
+      border-color: #EF4444;
+      color: #fca5a5;
+    }
+
+    .quiz-option.selected {
+      background: var(--lesson-color-22);
+      border-color: var(--lesson-color);
+    }
+
+    .quiz-option:disabled {
+      cursor: default;
+    }
+
+    .quiz-explanation {
+      margin-top: 20px;
+      padding: 16px 18px;
+      background: #0f1a2b;
+      border-radius: 18px;
+      border-left: 6px solid var(--lesson-color);
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .category-card {
+      margin-bottom: 14px;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .category-icon {
+      font-size: 26px;
+    }
+
+    .category-name {
+      font-weight: 800;
+      font-size: 17px;
+    }
+
+    .category-desc {
+      font-size: 13px;
+      color: #aab3cf;
+    }
+
+    .extension-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .extension-tag {
+      padding: 4px 14px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid;
+    }
+
+    .power-card {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 18px;
+      padding: 12px;
+      background: #ffffff06;
+      border-radius: 16px;
+      border: 1px solid #ffffff12;
+    }
+
+    .power-icon {
+      font-size: 34px;
+    }
+
+    .power-title {
+      font-weight: 800;
+      color: var(--lesson-color);
+      margin-bottom: 6px;
+    }
+
+    .power-desc {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .warning-box {
+      background: #EF444418;
+      border: 2px solid #EF444480;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .warning-box p {
+      margin: 0;
+      font-size: 15px;
+      color: #fecaca;
+    }
+
+    .concept-card {
+      margin-bottom: 18px;
+      padding: 18px;
+      border-radius: 20px;
+      border: 2px solid;
+    }
+
+    .concept-title {
+      font-weight: 800;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .concept-desc {
+      margin: 0 0 10px;
+      color: #ccc;
+    }
+
+    .concept-example {
+      background: #00000030;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-family: monospace;
+    }
+
+    .method-card {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 14px;
+      padding: 12px;
+      background: #ffffff06;
+      border-radius: 16px;
+    }
+
+    .method-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--lesson-color-30);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .method-title {
+      font-weight: 800;
+      color: var(--lesson-color);
+    }
+
+    .method-desc {
+      font-size: 13px;
+      color: #bbb;
+    }
+
+    .os-steps-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .os-card {
+      border-radius: 20px;
+      padding: 18px;
+      border: 1px solid;
+    }
+
+    .os-title {
+      font-weight: 800;
+      margin-bottom: 14px;
+      font-size: 17px;
+    }
+
+    .os-step {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: #ddd;
+    }
+
+    .os-step-number {
+      font-weight: 800;
+    }
+
+    .activity-box {
+      background: #F59E0B18;
+      border: 1px solid #F59E0B60;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .activity-box p {
+      margin: 0;
+      color: #fde68a;
+    }
+
+    .challenge-card {
+      margin-bottom: 14px;
+      border-radius: 18px;
+      border: 1px solid var(--lesson-color-40);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .challenge-header {
+      padding: 16px 18px;
+      background: #0c1020;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .challenge-header.expanded {
+      background: var(--lesson-color-18);
+    }
+
+    .challenge-icon {
+      font-size: 24px;
+    }
+
+    .challenge-question {
+      flex: 1;
+    }
+
+    .challenge-question-text {
+      font-weight: 700;
+    }
+
+    .challenge-hint {
+      font-size: 12px;
+      color: var(--lesson-color);
+    }
+
+    .challenge-answer {
+      padding: 14px 18px;
+      background: var(--lesson-color-12);
+      border-top: 1px solid var(--lesson-color-40);
+      color: #b9f0d0;
+    }
+
+    .badge-container {
+      text-align: center;
+      padding: 36px 24px;
+      background: linear-gradient(145deg, var(--lesson-color-22), #A855F722);
+      border: 2px solid var(--lesson-color);
+      border-radius: 36px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 40px var(--lesson-color-40);
+      animation: softPop 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .badge-emoji {
+      font-size: 72px;
+      margin-bottom: 12px;
+    }
+
+    .badge-title {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--lesson-color);
+      margin-bottom: 16px;
+    }
+
+    .badge-message {
+      font-size: 16px;
+      color: #e2e8f0;
+      margin-bottom: 20px;
+    }
+
+    .badge-credit {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--lesson-color-40);
+      font-size: 14px;
+      color: #aab3cf;
+    }
+
+    .badge-credit span {
+      font-weight: 700;
+    }
+
+    .credit-link {
+      color: var(--lesson-color);
+      font-weight: 800;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .credit-link:hover {
+      text-decoration: underline;
+      opacity: 0.9;
+    }
+
+    .navigation-buttons {
+      display: flex;
+      gap: 16px;
+      margin-top: 36px;
+      margin-bottom: 16px;
+    }
+
+    .nav-btn {
+      flex: 1;
+      padding: 16px;
+      border-radius: 20px;
+      border: 1.5px solid #334155;
+      background: transparent;
+      color: #f1f5f9;
+      font-size: 16px;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-btn-primary {
+      flex: 2;
+      padding: 16px;
+      border-radius: 20px;
+      border: none;
+      background: linear-gradient(135deg, var(--lesson-color), var(--lesson-color-cc));
+      color: #fff;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 28px -6px var(--lesson-color-80);
+    }
+
+    .filename-breakdown {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .filename-parts {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .part-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: 1px solid;
+    }
+
+    .part-label {
+      font-weight: 900;
+      font-size: 20px;
+      min-width: 50px;
+    }
+
+    .part-desc {
+      font-size: 15px;
+      color: #ccd6f0;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 20px;
+      background: rgba(9, 12, 24, 0.5);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .footer-content {
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 13px;
+      color: #8892b0;
+    }
+
+    .footer-link {
+      color: #aab3cf;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .footer-link:hover {
+      color: var(--lesson-color, #FF6B35);
+      text-decoration: underline;
+    }
+
+    @keyframes softPop {
+      0% { opacity: 0; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f1222; }
+    ::-webkit-scrollbar-thumb { background: #2a3155; border-radius: 20px; border: 2px solid #0f1222; }
+    ::-webkit-scrollbar-thumb:hover { background: #3d4680; }
+
+    @media (max-width: 600px) {
+      .os-steps-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .hero-title {
+        font-size: 24px;
+      }
+      
+      .progress-dot {
+        width: 35px;
+        height: 35px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      const lessons = [
+        {
+          id: 1, emoji: "🎯", title: "What Is a File Extension?", subtitle: "The secret name tag every file wears",
+          color: "#FF6B35",
+          content: {
+            explain: `A file extension is the short suffix at the END of a filename, separated by a dot (.). It tells your computer — and YOU — what TYPE of file it is and which program should open it.`,
+            analogy: `Think of it like this: Imagine every person in your school wears a colored badge — RED badge = athlete, BLUE badge = musician, GREEN badge = artist. Your computer does the same with files. The extension is that badge!`,
+            example: {
+              label: "Breaking Down a Filename",
+              items: [
+                { part: "homework", color: "#4ECDC4", label: "File Name (what YOU call it)" },
+                { part: ".", color: "#FFE66D", label: "The Dot (separator)" },
+                { part: "docx", color: "#FF6B35", label: "Extension (what TYPE it is)" },
+              ],
+              full: "homework.docx",
+            },
+            funFact: `🤯 Fun Fact: Without extensions, your computer would be completely CONFUSED — like opening a lunchbox and not knowing if it contains food or a rock!`,
+            quiz: {
+              question: `In the filename "birthday_photo.jpg" — what is the extension?`,
+              options: ["birthday_photo", "jpg", ".jpg", "photo"],
+              answer: 1,
+              explanation: "Correct! 'jpg' (after the dot) is the extension. The dot itself is just a separator, not part of the extension."
+            }
+          }
+        },
+        {
+          id: 2, emoji: "🗂️", title: "Types of File Extensions", subtitle: "The 6 kingdoms of files",
+          color: "#A855F7",
+          content: {
+            explain: `Just like animals are grouped into species, files are grouped into categories based on what they DO. Here are the 6 major kingdoms:`,
+            categories: [
+              { icon: "📄", name: "Documents", color: "#3B82F6", extensions: [".doc", ".docx", ".pdf", ".txt", ".odt"], desc: "Text, reports, essays, books" },
+              { icon: "🖼️", name: "Images", color: "#10B981", extensions: [".jpg", ".png", ".gif", ".bmp", ".svg", ".webp"], desc: "Photos, drawings, graphics" },
+              { icon: "🎵", name: "Audio", color: "#F59E0B", extensions: [".mp3", ".wav", ".aac", ".flac", ".ogg"], desc: "Music, voice notes, sounds" },
+              { icon: "🎬", name: "Video", color: "#EF4444", extensions: [".mp4", ".avi", ".mkv", ".mov", ".webm"], desc: "Movies, clips, recordings" },
+              { icon: "💾", name: "Programs / Code", color: "#8B5CF6", extensions: [".exe", ".py", ".js", ".php", ".html", ".css"], desc: "Apps, websites, scripts" },
+              { icon: "📦", name: "Archives", color: "#EC4899", extensions: [".zip", ".rar", ".7z", ".tar"], desc: "Compressed/packed files" },
+            ],
+            funFact: `🎮 Fun Fact: Game save files often use weird extensions like .sav or .dat — your game is just storing data in disguise!`,
+            quiz: {
+              question: `Your teacher sends you "notes.pdf" — which category does it belong to?`,
+              options: ["Images", "Documents", "Audio", "Archives"],
+              answer: 1,
+              explanation: ".pdf (Portable Document Format) is a Document type — perfect for sharing text that looks the same on any computer!"
+            }
+          }
+        },
+        {
+          id: 3, emoji: "⚡", title: "Why Extensions Matter", subtitle: "The 5 superpowers of file extensions",
+          color: "#10B981",
+          content: {
+            explain: `Extensions aren't just labels — they're POWERFUL. Here's why they matter more than you think:`,
+            powers: [
+              { icon: "🔓", title: "Open with the RIGHT App", desc: "Your computer knows to open .mp3 with a music player, not a text editor. Without extensions? Chaos!" },
+              { icon: "🔒", title: "Security Guard", desc: "Extensions help you spot DANGEROUS files. A file called 'photo.exe' is suspicious — photos don't run programs!" },
+              { icon: "📏", title: "Format & Quality Control", desc: ".png keeps image quality, .jpg reduces file size. Knowing this helps you choose wisely!" },
+              { icon: "🔄", title: "Compatibility", desc: "Sharing a .docx with someone who has Google Docs? They need to know the format to open it!" },
+              { icon: "🗃️", title: "Organization", desc: "Extensions help you filter and sort files. Need all your photos? Search *.jpg or *.png!" },
+            ],
+            warning: `⚠️ DANGER ZONE: Hackers rename malware as "cute_cat.jpg.exe" — the REAL extension is .exe! Always check full filenames. This is why extensions visibility matters!`,
+            funFact: `🕵️ Fun Fact: Email systems scan file extensions to block dangerous attachments — your email is secretly a bouncer at a club!`,
+            quiz: {
+              question: `You receive an email with a file called "invoice.pdf.exe" — what should you do?`,
+              options: ["Open it immediately", "Delete it — it's dangerous!", "Rename it to .pdf", "Send it to friends"],
+              answer: 1,
+              explanation: "🚨 Correct! The REAL extension is .exe (a program), not .pdf. This is a classic hacker trick. Never open it!"
+            }
+          }
+        },
+        {
+          id: 4, emoji: "🔄", title: "Changing & Converting Extensions", subtitle: "Transform files like a wizard",
+          color: "#F59E0B",
+          content: {
+            explain: `You can change file extensions — but there's a BIG difference between RENAMING and truly CONVERTING. Let's break it down:`,
+            concepts: [
+              { type: "⚠️ Renaming (Fake Change)", color: "#EF4444", desc: "Just changing the text of the extension. Like putting a 'PIZZA' sticker on a burger. It looks different but IS THE SAME inside.", example: "Rename photo.jpg → photo.png (File is still JPEG inside! Most apps will still open it, but it's not truly PNG)" },
+              { type: "✅ Converting (Real Change)", color: "#10B981", desc: "Actually transforming the file's internal data into the new format. The content TRULY changes.", example: "Use an app to convert photo.jpg → photo.png (Now it's genuinely PNG with all its features!)" },
+            ],
+            methods: [
+              { step: "1", title: "Built-in Apps", desc: `Use "Save As" in apps like Word, Paint, or VLC. Choose a different format when saving.`, icon: "💻" },
+              { step: "2", title: "Online Converters", desc: "Sites like Convertio.co, CloudConvert, or SmallPDF convert files for free in your browser.", icon: "🌐" },
+              { step: "3", title: "Rename (Simple Cases)", desc: "For text files, renaming .txt to .html or .csv sometimes works because they're both plain text.", icon: "✏️" },
+              { step: "4", title: "Command Line / Code", desc: "Developers use tools like FFmpeg (video/audio) or ImageMagick (images) for bulk conversions.", icon: "⌨️" },
+            ],
+            funFact: `🧪 Lab Activity: Open Notepad, write 'Hello World', save as hello.txt — then rename it hello.html. Open in a browser. It works! That's because .txt and .html are both plain text.`,
+            quiz: {
+              question: `You rename "music.mp3" to "music.wav" without converting. What happens?`,
+              options: ["It becomes a real WAV file", "It might confuse some apps but the data is still MP3", "The file gets deleted", "The audio quality improves"],
+              answer: 1,
+              explanation: "Correct! Renaming doesn't change the internal data. The file is still MP3 inside — you just tricked the label!"
+            }
+          }
+        },
+        {
+          id: 5, emoji: "👁️", title: "Showing Hidden Extensions", subtitle: "Unmask your files on Windows & Mac",
+          color: "#3B82F6",
+          content: {
+            explain: `By default, Windows HIDES file extensions to look "cleaner." This can be dangerous! Here's how to SHOW them:`,
+            steps: {
+              windows: ["Open File Explorer (📁)", "Click the 'View' tab at the top", "Click 'Show' → check 'File name extensions'", "OR: View → Options → Change folder and search options → View tab → uncheck 'Hide extensions for known file types'"],
+              mac: ["Open Finder", "Click 'Finder' in the top menu", "Go to 'Settings' (or Preferences)", "Click 'Advanced' tab", "Check ✅ 'Show all filename extensions'"]
+            },
+            activity: `🎯 Class Activity: Have everyone show file extensions on their computer, then browse their Desktop or Downloads folder. How many different extensions can the class find? Make it a competition — most UNIQUE extensions wins!`,
+            funFact: `💡 Pro Tip: Once you can see extensions, you'll NEVER be fooled by a disguised malicious file again. This one setting could protect your computer!`,
+            quiz: {
+              question: `Why does Windows hide file extensions by default?`,
+              options: ["To confuse users", "To make the file system look cleaner to beginners", "To protect files from being deleted", "To save storage space"],
+              answer: 1,
+              explanation: "Microsoft thought hiding extensions would look cleaner for new users. But security experts recommend showing them — knowledge is protection!"
+            }
+          }
+        },
+        {
+          id: 6, emoji: "🏆", title: "Final Challenge: Extension Master!", subtitle: "Test everything you've learned",
+          color: "#EC4899",
+          content: {
+            explain: `Time to prove you're an Extension Master! Answer all questions and earn your badge! 🎖️`,
+            challenges: [
+              { q: "What does .exe mean?", a: "Executable — a program that runs on Windows", icon: "⚙️" },
+              { q: "What's better for photos with transparent backgrounds?", a: ".png (supports transparency, .jpg does NOT)", icon: "🖼️" },
+              { q: "You want to compress 100 files to send via email — what extension?", a: ".zip or .rar (archive/compress them first!)", icon: "📦" },
+              { q: "A website file uses which 3 extensions?", a: ".html (structure), .css (style), .js (behavior)", icon: "🌐" },
+              { q: "What's the safest document format to share across all devices?", a: ".pdf — looks identical on every device!", icon: "📄" },
+              { q: "Can you just rename .mp4 to .mp3 to extract audio?", a: "No! You'd need to CONVERT it — the video data doesn't become audio by renaming.", icon: "🎵" },
+            ],
+            badge: "🎓 FILE EXTENSION MASTER",
+            message: "You've completed all 6 lessons! You now know more about files than most adults. Use this knowledge to stay safe, organized, and tech-savvy! 🚀"
+          }
+        }
+      ];
+
+      let currentLesson = 0;
+      let quizAnswer = null;
+      let showQuizResult = false;
+      let completedLessons = new Set();
+      let expandedChallenge = null;
+      let showBadge = false;
+
+      function hexToRgba(hex, alpha) {
+        const r = parseInt(hex.slice(1, 3), 16);
+        const g = parseInt(hex.slice(3, 5), 16);
+        const b = parseInt(hex.slice(5, 7), 16);
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      }
+
+      function setLessonColorVars(color) {
+        const root = document.documentElement;
+        root.style.setProperty('--lesson-color', color);
+        root.style.setProperty('--lesson-color-08', hexToRgba(color, 0.08));
+        root.style.setProperty('--lesson-color-12', hexToRgba(color, 0.12));
+        root.style.setProperty('--lesson-color-18', hexToRgba(color, 0.18));
+        root.style.setProperty('--lesson-color-20', hexToRgba(color, 0.2));
+        root.style.setProperty('--lesson-color-22', hexToRgba(color, 0.22));
+        root.style.setProperty('--lesson-color-25', hexToRgba(color, 0.25));
+        root.style.setProperty('--lesson-color-30', hexToRgba(color, 0.3));
+        root.style.setProperty('--lesson-color-40', hexToRgba(color, 0.4));
+        root.style.setProperty('--lesson-color-60', hexToRgba(color, 0.6));
+        root.style.setProperty('--lesson-color-80', hexToRgba(color, 0.8));
+        root.style.setProperty('--lesson-color-cc', hexToRgba(color, 0.8));
+      }
+
+      function renderLesson0(lesson, c) {
+        return `
+          <div class="section-card">
+            <div class="section-header">
+              <span class="section-icon">📖</span>
+              <span class="section-title">The Explanation</span>
+            </div>
+            <div class="section-content">
+              <p style="font-size: 16px;">${c.explain}</p>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-header">
+              <span class="section-icon">🎒</span>
+              <span class="section-title">Real-Life Analogy</span>
+            </div>
+            <div class="section-content">
+              <p style="font-size: 16px;">${c.analogy}</p>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-header">
+              <span class="section-icon">🔬</span>
+              <span class="section-title">Breaking Down a Filename</span>
+            </div>
+            <div class="section-content">
+              <div class="filename-breakdown">
+                <div class="filename-parts">
+                  ${c.example.items.map(item => `<span style="color: ${item.color};">${item.part}</span>`).join('')}
+                </div>
+                ${c.example.items.map(item => `
+                  <div class="part-item" style="background: ${hexToRgba(item.color, 0.15)}; border-color: ${hexToRgba(item.color, 0.4)};">
+                    <span class="part-label" style="color: ${item.color};">${item.part}</span>
+                    <span class="part-desc">→ ${item.label}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderLesson1(lesson, c) {
+        return `
+          <div class="section-card">
+            <div class="section-header">
+              <span class="section-icon">📖</span>
+              <span class="section-title">The Explanation</span>
+            </div>
+            <div class="section-content">
+              <p>${c.explain}</p>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-header">
+              <span class="section-icon">🗂️</span>
+              <span class="section-title">The 6 Kingdoms</span>
+            </div>
+            <div class="section-content">
+              ${c.categories.map(cat => `
+                <div class="category-card" style="background: ${hexToRgba(cat.color, 0.12)}; border-color: ${hexToRgba(cat.color, 0.4)};">
+                  <div class="category-header">
+                    <span class="category-icon">${cat.icon}</span>
+                    <span class="category-name" style="color: ${cat.color};">${cat.name}</span>
+                    <span class="category-desc">— ${cat.desc}</span>
+                  </div>
+                  <div class="extension-tags">
+                    ${cat.extensions.map(ext => `
+                      <span class="extension-tag" style="background: ${hexToRgba(cat.color, 0.25)}; color: ${cat.color}; border-color: ${hexToRgba(cat.color, 0.4)};">${ext}</span>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderLesson2(lesson, c) {
+        return `
+          <div class="section-card">
+            <div class="section-header">
+              <span class="section-icon">📖</span>
+              <span class="section-title">The Explanation</span>
+            </div>
+            <div class="section-content">
+              <p>${c.explain}</p>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-header">
+              <span class="section-icon">⚡</span>
+              <span class="section-title">5 Superpowers</span>
+            </div>
+            <div class="section-content">
+              ${c.powers.map(p => `
+                <div class="power-card">
+                  <span class="power-icon">${p.icon}</span>
+                  <div>
+                    <div class="power-title">${p.title}</div>
+                    <div class="power-desc">${p.desc}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="warning-box">
+            <p>${c.warning}</p>
+          </div>
+        `;
+      }
+
+      function renderLesson3(lesson, c) {
+        return `
+          <div class="section-card">
+            <div class="section-header">
+              <span class="section-icon">📖</span>
+              <span class="section-title">The Explanation</span>
+            </div>
+            <div class="section-content">
+              <p>${c.explain}</p>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-header">
+              <span class="section-icon">⚖️</span>
+              <span class="section-title">Renaming vs Converting</span>
+            </div>
+            <div class="section-content">
+              ${c.concepts.map(con => `
+                <div class="concept-card" style="background: ${hexToRgba(con.color, 0.12)}; border-color: ${hexToRgba(con.color, 0.4)};">
+                  <div class="concept-title" style="color: ${con.color};">${con.type}</div>
+                  <p class="concept-desc">${con.desc}</p>
+                  <div class="concept-example">💡 ${con.example}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-header">
+              <span class="section-icon">🛠️</span>
+              <span class="section-title">4 Ways to Convert</span>
+            </div>
+            <div class="section-content">
+              ${c.methods.map(m => `
+                <div class="method-card">
+                  <div class="method-icon">${m.icon}</div>
+                  <div>
+                    <div class="method-title">Step ${m.step}: ${m.title}</div>
+                    <div class="method-desc">${m.desc}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderLesson4(lesson, c) {
+        return `
+          <div class="section-card">
+            <div class="section-header">
+              <span class="section-icon">📖</span>
+              <span class="section-title">The Explanation</span>
+            </div>
+            <div class="section-content">
+              <p>${c.explain}</p>
+            </div>
+          </div>
+
+          <div class="os-steps-container">
+            <div class="os-card" style="background: #3B82F612; border-color: #3B82F644;">
+              <div class="os-title" style="color: #3B82F6;">🪟 Windows</div>
+              ${c.steps.windows.map((step, j) => `
+                <div class="os-step">
+                  <span class="os-step-number" style="color: #3B82F6;">${j + 1}.</span>
+                  <span>${step}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="os-card" style="background: #A855F712; border-color: #A855F744;">
+              <div class="os-title" style="color: #A855F7;">🍎 Mac</div>
+              ${c.steps.mac.map((step, j) => `
+                <div class="os-step">
+                  <span class="os-step-number" style="color: #A855F7;">${j + 1}.</span>
+                  <span>${step}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="activity-box">
+            <p>${c.activity}</p>
+          </div>
+        `;
+      }
+
+      function renderLesson5(lesson, c) {
+        return `
+          <div class="section-card">
+            <div class="section-header">
+              <span class="section-icon">🧠</span>
+              <span class="section-title">Challenge Questions — Tap to reveal</span>
+            </div>
+            <div class="section-content">
+              ${c.challenges.map((ch, i) => `
+                <div class="challenge-card" data-challenge-index="${i}">
+                  <div class="challenge-header ${expandedChallenge === i ? 'expanded' : ''}" data-challenge-header="${i}">
+                    <span class="challenge-icon">${ch.icon}</span>
+                    <div class="challenge-question">
+                      <div class="challenge-question-text">Q${i+1}: ${ch.q}</div>
+                      <div class="challenge-hint">${expandedChallenge === i ? '▲ Hide' : '▼ Tap to reveal'}</div>
+                    </div>
+                  </div>
+                  ${expandedChallenge === i ? `<div class="challenge-answer">✅ ${ch.a}</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function render() {
+        const lesson = lessons[currentLesson];
+        const c = lesson.content;
+        
+        setLessonColorVars(lesson.color);
+
+        let lessonContent = '';
+        if (currentLesson === 0) lessonContent = renderLesson0(lesson, c);
+        else if (currentLesson === 1) lessonContent = renderLesson1(lesson, c);
+        else if (currentLesson === 2) lessonContent = renderLesson2(lesson, c);
+        else if (currentLesson === 3) lessonContent = renderLesson3(lesson, c);
+        else if (currentLesson === 4) lessonContent = renderLesson4(lesson, c);
+        else if (currentLesson === 5) lessonContent = renderLesson5(lesson, c);
+
+        const quizHtml = currentLesson < 5 ? `
+          <div class="quiz-block">
+            <div class="quiz-header">
+              <span>🎯</span>
+              <span>Quick Quiz</span>
+            </div>
+            <div class="quiz-question">${c.quiz.question}</div>
+            <div class="quiz-options">
+              ${c.quiz.options.map((opt, i) => {
+                let className = 'quiz-option';
+                if (showQuizResult) {
+                  if (i === c.quiz.answer) className += ' correct';
+                  else if (i === quizAnswer && quizAnswer !== c.quiz.answer) className += ' incorrect';
+                } else if (quizAnswer === i) {
+                  className += ' selected';
+                }
+                const disabled = showQuizResult ? 'disabled' : '';
+                const icon = showQuizResult && i === c.quiz.answer ? '✅' : 
+                            (showQuizResult && i === quizAnswer && quizAnswer !== c.quiz.answer ? '❌' : '○');
+                return `
+                  <button class="${className}" data-quiz-option="${i}" ${disabled}>
+                    <span>${icon}</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${showQuizResult ? `
+              <div class="quiz-explanation">
+                <span style="font-weight: 700; color: ${lesson.color};">💡 Insight · </span>${c.quiz.explanation}
+              </div>
+            ` : ''}
+          </div>
+        ` : '';
+
+        const badgeHtml = (showBadge && currentLesson === 5) ? `
+          <div class="badge-container">
+            <div class="badge-emoji">🎓</div>
+            <div class="badge-title">${c.badge}</div>
+            <p class="badge-message">${c.message}</p>
+            <div class="badge-credit">
+              <span>Credit:</span> 
+              <a href="https://whatsapp.com/channel/0029VaYvyvZ11ulN0pNKHX1u" target="_blank" rel="noopener" class="credit-link">TECH LYFE</a>
+            </div>
+          </div>
+        ` : '';
+
+        const funFactHtml = currentLesson < 5 ? `
+          <div class="fun-fact">
+            <p><span style="font-size: 22px;">✨</span> <span>${c.funFact}</span></p>
+          </div>
+        ` : '';
+
+        const appHtml = `
+          <div class="main-content">
+            <div class="app-header">
+              <div class="header-container">
+                <div class="lesson-header">
+                  <div class="lesson-icon">${lesson.emoji}</div>
+                  <div class="lesson-title-section">
+                    <div class="lesson-badge">LESSON ${lesson.id} OF ${lessons.length}</div>
+                    <div class="lesson-title">${lesson.title}</div>
+                  </div>
+                </div>
+                <div class="progress-dots">
+                  ${lessons.map((ls, i) => {
+                    let className = 'progress-dot';
+                    if (i === currentLesson) className += ' active';
+                    const bg = i === currentLesson ? hexToRgba(ls.color, 0.3) : 
+                              (completedLessons.has(i) ? hexToRgba(ls.color, 0.15) : 'transparent');
+                    const borderColor = i === currentLesson ? ls.color : 
+                                       (completedLessons.has(i) ? hexToRgba(ls.color, 0.67) : '#ffffff20');
+                    const color = i === currentLesson ? ls.color : 
+                                 (completedLessons.has(i) ? '#fff' : '#ffffff70');
+                    const boxShadow = i === currentLesson ? `0 0 16px ${hexToRgba(ls.color, 0.4)}` : 'none';
+                    return `
+                      <button class="${className}" data-lesson="${i}" 
+                              style="border-color: ${borderColor}; background: ${bg}; color: ${color}; box-shadow: ${boxShadow};">
+                        ${completedLessons.has(i) ? '✓' : i + 1}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="content-container">
+              <div class="hero-card">
+                <div class="hero-emoji">${lesson.emoji}</div>
+                <div class="hero-title">${lesson.title}</div>
+                <div class="hero-subtitle">${lesson.subtitle}</div>
+              </div>
+
+              ${lessonContent}
+              ${funFactHtml}
+              ${quizHtml}
+              ${badgeHtml}
+
+              <div class="navigation-buttons">
+                ${currentLesson > 0 ? '<button class="nav-btn" id="prevLessonBtn">← Previous</button>' : ''}
+                <button class="nav-btn-primary" id="nextLessonBtn">
+                  ${currentLesson < lessons.length - 1 ? 'Next Lesson →' : '🎓 Complete Course!'}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <footer class="footer">
+            <div class="footer-content">
+              © 2026 All rights reserved — 
+              <a href="https://whatsapp.com/channel/0029VaYvyvZ11ulN0pNKHX1u" target="_blank" rel="noopener" class="footer-link">TECH LYFE</a>
+            </div>
+          </footer>
+        `;
+
+        document.getElementById('app').innerHTML = appHtml;
+        attachEventListeners();
+      }
+      
+      function attachEventListeners() {
+        document.querySelectorAll('[data-lesson]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const lessonIndex = parseInt(e.currentTarget.dataset.lesson);
+            goToLesson(lessonIndex);
+          });
+        });
+
+        const prevBtn = document.getElementById('prevLessonBtn');
+        if (prevBtn) {
+          prevBtn.addEventListener('click', () => {
+            if (currentLesson > 0) {
+              goToLesson(currentLesson - 1);
+            }
+          });
+        }
+        
+        const nextBtn = document.getElementById('nextLessonBtn');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', completeLesson);
+        }
+
+        document.querySelectorAll('[data-quiz-option]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            if (showQuizResult) return;
+            const optionIndex = parseInt(e.currentTarget.dataset.quizOption);
+            handleQuizAnswer(optionIndex);
+          });
+        });
+
+        document.querySelectorAll('[data-challenge-header]').forEach(header => {
+          header.addEventListener('click', (e) => {
+            const index = parseInt(e.currentTarget.dataset.challengeHeader);
+            toggleChallenge(index);
+          });
+        });
+
+        document.querySelectorAll('.challenge-card').forEach(card => {
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('[data-challenge-header]')) return;
+            const index = parseInt(card.dataset.challengeIndex);
+            toggleChallenge(index);
+          });
+        });
+      }
+
+      function goToLesson(idx) {
+        currentLesson = idx;
+        quizAnswer = null;
+        showQuizResult = false;
+        expandedChallenge = null;
+        render();
+      }
+
+      function handleQuizAnswer(idx) {
+        quizAnswer = idx;
+        showQuizResult = true;
+        render();
+      }
+
+      function completeLesson() {
+        completedLessons.add(currentLesson);
+        if (currentLesson < lessons.length - 1) {
+          goToLesson(currentLesson + 1);
+        } else {
+          showBadge = true;
+          render();
+        }
+      }
+
+      function toggleChallenge(index) {
+        expandedChallenge = expandedChallenge === index ? null : index;
+        render();
+      }
+      render();
+    })();
+  </script>
+</body>
+  </html>
